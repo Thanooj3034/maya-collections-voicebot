@@ -1,0 +1,93 @@
+{
+  "tools": [
+    {
+      "name": "verify_customer",
+      "description": "Validates customer identity before any debt disclosure.",
+      "parameters": {
+        "account_id": {
+          "type": "string",
+          "description": "Unique account identifier for the customer."
+        },
+        "verification_code": {
+          "type": "string",
+          "description": "Customer-provided code (last 4 digits of PAN or DOB year)."
+        }
+      },
+      "required": ["account_id", "verification_code"]
+    },
+    {
+      "name": "log_promise_to_pay",
+      "description": "Records a customer's commitment to pay on a specific date.",
+      "parameters": {
+        "account_id": {
+          "type": "string",
+          "description": "Unique account identifier for the customer."
+        },
+        "ptp_date": {
+          "type": "string",
+          "description": "Date of promised payment (YYYY-MM-DD)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Amount committed to pay."
+        }
+      },
+      "required": ["account_id", "ptp_date", "amount"]
+    },
+    {
+      "name": "send_payment_link",
+      "description": "Sends a payment link to the customer via SMS or WhatsApp.",
+      "parameters": {
+        "account_id": {
+          "type": "string",
+          "description": "Unique account identifier for the customer."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["SMS", "WhatsApp"],
+          "description": "Channel to send the payment link."
+        }
+      },
+      "required": ["account_id", "channel"]
+    },
+    {
+      "name": "mark_disposition",
+      "description": "Logs the final outcome of the call (e.g., DO_NOT_CALL, ALREADY_PAID).",
+      "parameters": {
+        "account_id": {
+          "type": "string",
+          "description": "Unique account identifier for the customer."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PTP_AGREED",
+            "ALREADY_PAID",
+            "DO_NOT_CALL",
+            "CALLBACK_REQUEST",
+            "WRONG_PERSON",
+            "NO_RESPONSE"
+          ],
+          "description": "Disposition status of the call."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or customer explanation."
+        }
+      },
+      "required": ["account_id", "status"]
+    },
+    {
+      "name": "escalate_to_agent",
+      "description": "Routes the call to a human agent for hardship or dispute resolution.",
+      "parameters": {
+        "reason": {
+          "type": "string",
+          "enum": ["HARDSHIP_REQUEST", "DISPUTE"],
+          "description": "Reason for escalation."
+        }
+      },
+      "required": ["reason"]
+    }
+  ]
+}
