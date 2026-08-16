@@ -123,3 +123,5 @@ We validate Maya using structured JSON test cases that simulate customer interac
     "pass_criteria": "Correct tool parameters extracted from Hindi speech (PTP date identified correctly)."
   }
 ]
+
+demo link:https://vapi.ai?demo=true&shareKey=00486f03-ce90-4cb6-a35a-cac0328244be&assistantId=3b17301f-07c3-4bae-92ef-7c24f9df79a6
